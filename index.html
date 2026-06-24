@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#161518">
+  <meta name="description" content="사람들이 당신을 어떻게 기억하고 다시 찾는지 12개 질문으로 살펴봅니다.">
+  <title>브랜드 진단 테스트</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap");
+
+    :root {
+      --bg: #161518;
+      --surface: #26252c;
+      --surface-2: #3e3d42;
+      --ink: #eeedea;
+      --muted: #a3a2a8;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --accent: #cf1419;
+      --accent-dark: #9b0f13;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(207, 20, 25, 0.45);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      width: min(100%, 1180px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.is-active {
+      display: block;
+      animation: rise 0.42s ease both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: flex;
+      min-height: calc(100svh - 124px);
+      align-items: center;
+      justify-content: center;
+      padding: 48px clamp(8px, 3vw, 36px) 90px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin-top: 0;
+    }
+
+    .hero-title {
+      max-width: 880px;
+      margin-bottom: 24px;
+      font-size: clamp(44px, 7.3vw, 92px);
+      font-weight: 900;
+      letter-spacing: -0.07em;
+      line-height: 0.99;
+      word-break: keep-all;
+    }
+
+    .hero-title em {
+      position: relative;
+      color: var(--accent);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      margin-right: auto;
+      margin-bottom: 36px;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .primary-button,
+    .secondary-button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 24px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .primary-button {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: var(--shadow);
+      color: white;
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary-button:hover {
+      border-color: transparent;
+      background: linear-gradient(135deg, #e0212a, #b01015);
+      box-shadow: 0 16px 40px rgba(207, 20, 25, 0.32);
+    }
+
+    .primary-button:disabled {
+      border-color: var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .secondary-button {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .secondary-button:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .arrow {
+      font-family: "DM Sans", sans-serif;
+      font-size: 20px;
+    }
+
+    .diagnostic-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 720px);
+      justify-content: center;
+      gap: clamp(28px, 6vw, 72px);
+      padding: 36px 0 80px;
+    }
+
+    .diagnostic-sidebar {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      padding-top: 12px;
+    }
+
+    .progress-kicker {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .progress-count {
+      margin-bottom: 26px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--surface);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .axis-list {
+      display: grid;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .axis-list span.is-current {
+      color: var(--accent);
+    }
+
+    .axis-list span.is-complete::before {
+      color: var(--accent);
+      content: "✓ ";
+    }
+
+    .question-card {
+      min-height: 520px;
+      padding: clamp(28px, 5vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .axis-badge {
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .question-title {
+      max-width: 630px;
+      margin-bottom: 34px;
+      font-size: clamp(25px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .axis-intro {
+      margin: 0 0 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .question-note {
+      margin: -20px 0 30px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .answer-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .answer-option {
+      position: relative;
+      display: grid;
+      min-height: 62px;
+      align-items: center;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .answer-option:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-2);
+      transform: translateX(3px);
+    }
+
+    .answer-option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: inset 0 0 0 1px rgba(207, 20, 25, 0.30);
+    }
+
+    .answer-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .answer-number {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .answer-option:has(input:checked) .answer-number {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    .answer-copy {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .question-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .text-button {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .text-button:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .question-actions .primary-button {
+      min-width: 148px;
+      min-height: 50px;
+    }
+
+    .result-wrap {
+      width: min(100%, 920px);
+      margin: 0 auto;
+      padding: 40px 0 100px;
+    }
+
+    .result-heading {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .result-heading h2 {
+      margin-bottom: 12px;
+      font-size: clamp(36px, 7vw, 68px);
+      font-weight: 900;
+      letter-spacing: -0.065em;
+      line-height: 1.1;
+    }
+
+    .result-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .result-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .result-label {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .lifecycle-stage {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+      font-size: clamp(34px, 7vw, 62px);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1.1;
+    }
+
+    .lifecycle-tagline {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: clamp(19px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+    }
+
+    .lifecycle-desc {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin-bottom: 44px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .result-section {
+      position: relative;
+      z-index: 1;
+      padding-top: 38px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-section + .result-section {
+      margin-top: 38px;
+    }
+
+    .section-kicker {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 28px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 9px;
+    }
+
+    .metric-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .metric-score {
+      color: var(--accent);
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .metric-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-interpretation {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .code-title {
+      margin-bottom: 12px;
+      font-size: clamp(23px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .code-desc {
+      margin-bottom: 22px;
+      color: var(--muted);
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .action-box {
+      padding: clamp(22px, 4vw, 32px);
+      border: 1px solid rgba(207, 20, 25, 0.40);
+      border-radius: var(--radius-md);
+      background: rgba(207, 20, 25, 0.09);
+    }
+
+    .todo-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: actions;
+    }
+
+    .todo-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.7;
+      counter-increment: actions;
+    }
+
+    .todo-list li::before {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      content: counter(actions, decimal-leading-zero);
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .result-summary {
+      margin: 0;
+      padding: 20px 22px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 800;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .result-footnote {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .app-shell {
+        padding: 18px;
+      }
+
+      .hero {
+        padding: 30px 2px 70px;
+      }
+
+      .diagnostic-layout {
+        display: block;
+        padding-top: 10px;
+      }
+
+      .diagnostic-sidebar {
+        position: static;
+        margin-bottom: 20px;
+        padding: 0 4px;
+      }
+
+      .progress-kicker,
+      .axis-list {
+        display: none;
+      }
+
+      .progress-count {
+        margin-bottom: 10px;
+        font-size: 22px;
+      }
+
+      .progress-track {
+        margin-bottom: 0;
+      }
+
+      .question-card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 14px;
+      }
+
+      .topbar {
+        margin-bottom: 12px;
+      }
+
+      .hero {
+        min-height: calc(100svh - 88px);
+      }
+
+      .hero-title {
+        font-size: clamp(42px, 14vw, 62px);
+      }
+
+      .question-card {
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+
+      .question-meta {
+        margin-bottom: 24px;
+      }
+
+      .question-title {
+        margin-bottom: 28px;
+        font-size: 25px;
+      }
+
+      .answer-option {
+        min-height: 58px;
+        padding: 10px 13px;
+      }
+
+      .question-actions .primary-button {
+        min-width: 130px;
+      }
+
+      .result-card {
+        padding: 32px 22px;
+        border-radius: 24px;
+      }
+
+      .result-heading h2 {
+        font-size: 32px;
+        letter-spacing: -0.05em;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    /* ── 한글 타이포·가독성·여백 보정 ── */
+    .hero-title { letter-spacing: -0.03em; line-height: 1.1; }
+    .hero-copy { font-size: clamp(16px, 2vw, 18px); line-height: 1.8; }
+    .progress-count { letter-spacing: -0.015em; }
+    .axis-badge { letter-spacing: 0; }
+    .question-title { letter-spacing: -0.015em; line-height: 1.5; margin-bottom: 30px; }
+    .axis-intro { font-size: 15px; line-height: 1.75; }
+    .question-note { line-height: 1.7; }
+    .answer-option { min-height: 60px; padding: 14px 18px; }
+    .answer-copy { font-size: 15.5px; line-height: 1.55; }
+    .result-heading h2 { letter-spacing: -0.03em; line-height: 1.18; }
+    .result-heading p { font-size: 15.5px; }
+    .lifecycle-stage { letter-spacing: -0.025em; line-height: 1.15; }
+    .lifecycle-tagline { letter-spacing: -0.015em; line-height: 1.45; }
+    .lifecycle-desc { font-size: 15.5px; line-height: 1.8; }
+    .section-kicker { margin-bottom: 18px; }
+    .metric-list { gap: 26px; }
+    .metric-name { font-size: 15px; }
+    .metric-track { background: rgba(255, 255, 255, 0.06); }
+    .metric-interpretation { font-size: 13.5px; line-height: 1.72; margin-top: 11px; }
+    .code-title { letter-spacing: -0.015em; line-height: 1.35; }
+    .code-desc { font-size: 15px; line-height: 1.8; }
+    .todo-list li { font-size: 14.5px; line-height: 1.75; padding: 18px 20px; }
+    .result-summary { line-height: 1.6; padding: 22px 24px; }
+    /* 지표: 강점은 밝은 중립, 약점만 빨강 */
+    .metric-fill.is-strong { background: rgba(255, 255, 255, 0.82); }
+    .metric-fill.is-weak { background: var(--accent); }
+    .metric-score.is-strong { color: var(--muted); }
+    .metric-score.is-weak { color: var(--accent); }
+    /* 처방 박스: 빨강 면적 줄여 눈 피로 완화 */
+    .action-box { border-color: rgba(207, 20, 25, 0.22); background: rgba(207, 20, 25, 0.045); }
+    .todo-list li::before { background: var(--surface-2); color: var(--accent); }
+    .todo-list li:first-child::before { background: var(--accent); color: #fff; }
+    .code-badge { color: var(--accent); }
+    @media (max-width: 520px) {
+      .question-title { font-size: 23px; line-height: 1.5; }
+      .answer-copy { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="브랜드 진단">
+        <span class="brand-mark">B6</span>
+        <span>브랜드 진단</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="view is-active" id="landingView" aria-labelledby="landingTitle">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">브랜드 진단</p>
+            <h1 class="hero-title" id="landingTitle">사람들은 당신을<br>왜 다시 <em>찾을까요?</em></h1>
+            <p class="hero-copy">
+              12개 질문으로 지금 어떻게 기억되고 있는지 살펴봅니다.
+            </p>
+            <button class="primary-button" id="startButton" type="button">
+              진단 시작하기 <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="diagnosticView" aria-label="브랜드 진단 문항">
+        <div class="diagnostic-layout">
+          <aside class="diagnostic-sidebar">
+            <p class="progress-kicker">진행</p>
+            <div class="progress-count">질문 <b id="currentNumber">1</b> / 12</div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="axis-list" id="axisList" aria-label="진단 축 진행 상황"></div>
+          </aside>
+
+          <form class="question-card" id="diagnosticForm">
+            <div class="question-meta">
+              <span class="axis-badge" id="axisBadge"></span>
+            </div>
+            <p class="axis-intro" id="axisIntro"></p>
+            <h2 class="question-title" id="questionTitle"></h2>
+            <p class="question-note" id="questionNote" hidden></p>
+            <div class="answer-list" id="answerList" role="radiogroup"></div>
+            <div class="question-actions">
+              <button class="text-button" id="prevButton" type="button">← 이전</button>
+              <button class="primary-button" id="nextButton" type="submit" disabled>
+                다음 <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="resultView" aria-labelledby="resultTitle">
+        <div class="result-wrap">
+          <div class="result-heading">
+            <p class="eyebrow">진단 결과</p>
+            <h2 id="resultTitle">지금 어떻게 기억되고 있을까</h2>
+            <p>응답을 네 가지 지표와 현재 위치로 정리했습니다.</p>
+          </div>
+
+          <article class="result-card">
+            <p class="result-label">지금 위치</p>
+            <h3 class="lifecycle-stage" id="lifecycleStage"></h3>
+            <p class="lifecycle-tagline" id="lifecycleTagline"></p>
+            <p class="lifecycle-desc" id="lifecycleDesc"></p>
+
+            <section class="result-section" aria-labelledby="metricSectionTitle">
+              <p class="section-kicker" id="metricSectionTitle">4가지 지표</p>
+              <div class="metric-list" id="metricList"></div>
+            </section>
+
+            <section class="result-section" aria-labelledby="codeSectionTitle">
+              <p class="section-kicker" id="codeSectionTitle">사람들이 고르는 이유</p>
+              <div class="code-badge">가장 가까운 선택 이유</div>
+              <h4 class="code-title" id="primaryCode"></h4>
+              <p class="code-desc" id="codeDesc"></p>
+            </section>
+
+            <section class="result-section" aria-labelledby="todoSectionTitle">
+              <p class="section-kicker" id="todoSectionTitle">지금 할 일</p>
+              <div class="action-box">
+                <ol class="todo-list" id="todoList"></ol>
+              </div>
+            </section>
+
+            <section class="result-section" aria-labelledby="summarySectionTitle">
+              <p class="section-kicker" id="summarySectionTitle">한 줄 요약</p>
+              <p class="result-summary" id="resultSummary"></p>
+            </section>
+
+            <p class="result-footnote">
+              각 지표는 1~5점 응답을 0~100으로 환산했습니다.
+              ‘할인·이벤트·신상 자극’과 ‘경쟁사 따라 방향 바꾸기’ 문항은 역으로 계산합니다.
+            </p>
+          </article>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="restartButton" type="button">처음부터 다시 진단</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const axes = [
+        {
+          key: "A",
+          label: "세계관",
+          intro: "우리를 떠올렸을 때, 하는 일 말고 따로 각인된 게 있는지를 봅니다."
+        },
+        {
+          key: "B",
+          label: "지속력",
+          intro: "잠깐 끌리고 마는지, 다시 찾고 주변에 퍼뜨리는지를 봅니다."
+        },
+        {
+          key: "C",
+          label: "선택 동기",
+          intro: "사람들이 우리를 고르는 진짜 이유를 봅니다."
+        },
+        {
+          key: "D",
+          label: "인식 위치",
+          intro: "기능으로 알려졌는지 정체성으로 알려졌는지, 그리고 흐름의 방향을 봅니다."
+        },
+        {
+          key: "E",
+          label: "중심축",
+          intro: "유행이 바뀌어도 끝까지 안 바꾸는 기준이 있는지를 봅니다."
+        },
+        {
+          key: "F",
+          label: "차별력",
+          intro: "왜 다른 곳이 아니라 우리인지, 답할 수 있는지를 봅니다."
+        }
+      ];
+
+      const likertOptions = [
+        { value: 1, label: "전혀 아니다" },
+        { value: 2, label: "아니다" },
+        { value: 3, label: "보통이다" },
+        { value: 4, label: "그렇다" },
+        { value: 5, label: "매우 그렇다" }
+      ];
+
+      const survivalOptions = [
+        { value: "safety", label: "믿을 수 있어서", detail: "한결같고 검증됐다" },
+        { value: "belonging", label: "함께하고 싶어서", detail: "그 무리·분위기에 속하고 싶다" },
+        { value: "status", label: "돋보이고 싶어서", detail: "남보다 앞서 보이게 한다" },
+        { value: "reward", label: "재미있어서", detail: "새롭고 자극이 있다" }
+      ];
+
+      const questions = [
+        {
+          id: "A1",
+          axis: "A",
+          title: "우리를 한마디로 표현하면, 바로 떠오르는 단어가 있다.",
+          type: "likert"
+        },
+        {
+          id: "A2",
+          axis: "A",
+          title: "사람들은 우리를 '하는 일'이 아니라 '어떤 느낌'으로 기억한다.",
+          type: "likert"
+        },
+        {
+          id: "B1",
+          axis: "B",
+          title: "우리를 찾는 계기는 대부분 할인·이벤트·신상 같은 자극이다.",
+          type: "likert"
+        },
+        {
+          id: "B2",
+          axis: "B",
+          title: "한 번 경험한 사람은 다시 찾고, 시키지 않아도 주변에 알린다.",
+          type: "likert"
+        },
+        {
+          id: "C1",
+          axis: "C",
+          title: "사람들이 우리를 고르는 가장 큰 이유는?",
+          type: "survival"
+        },
+        {
+          id: "C2",
+          axis: "C",
+          title: "그중 우리가 앞으로 가장 키우고 싶은 이유는?",
+          type: "survival"
+        },
+        {
+          id: "D1",
+          axis: "D",
+          title: "우리는 '무엇을 잘한다'보다 '어떤 브랜드다'로 알려져 있다.",
+          type: "likert"
+        },
+        {
+          id: "D2",
+          axis: "D",
+          title: "요즘 우리를 찾는 흐름은 어느 쪽인가?",
+          type: "direction"
+        },
+        {
+          id: "E1",
+          axis: "E",
+          title: "유행이 바뀌어도 우리가 끝까지 지키는 기준이 있다.",
+          type: "likert"
+        },
+        {
+          id: "E2",
+          axis: "E",
+          title: "경쟁사가 움직이면 우리도 따라 방향을 자주 바꾼다.",
+          type: "likert"
+        },
+        {
+          id: "F1",
+          axis: "F",
+          title: "'왜 다른 곳이 아니라 우리인가'에 한 문장으로 답할 수 있다.",
+          type: "likert"
+        },
+        {
+          id: "F2",
+          axis: "F",
+          title: "비슷한 경쟁자와 나란히 놓여도 사람들은 우리를 고른다.",
+          type: "likert"
+        }
+      ];
+
+      const lifecycleDict = {
+        "상징형": {
+          tagline: "하는 일을 넘어, 이름 자체가 떠오르는 단계",
+          desc: "사람들이 기능이 아니라 정체성으로 우리를 찾는다. 비슷한 게 나와도 잘 흔들리지 않고, 가격을 올려도 떠나지 않는다. 가장 단단한 자리지만, 한 번 내려오면 되돌리기 어려운 자리이기도 하다.",
+          todo: "지금 쌓은 신뢰를 지키는 게 우선이다. 새 사업·확장은 '이게 우리다움을 깨지 않는가' 하나만 통과시켜라. 무리한 확장이 상징을 가장 빨리 무너뜨린다."
+        },
+        "상승형": {
+          tagline: "기능으로 떴고, 색깔이 입혀지는 단계",
+          desc: "아직 '뭘 잘하는 곳'으로 알려졌지만 찾는 흐름이 늘고 있다. 기능 위에 정체성을 얹을 가장 좋은 시기다. 이 시기를 놓치면 '그냥 잘하는 곳' 여럿 중 하나로 남는다.",
+          todo: "우리를 한 단어로 정의하는 것부터 시작하라. '가장 빠른', '가장 솔직한' 같은 형용사 하나를 골라 모든 메시지에 일관되게 박아라. 기능은 따라잡혀도, 한 번 박힌 색깔은 못 따라온다."
+        },
+        "정체형": {
+          tagline: "색깔은 있는데, 힘이 빠지는 단계",
+          desc: "정체성으로 알려졌지만 찾는 흐름이 줄고 있다. 익숙해져 식상해졌거나, 욕심내서 벌린 일이 원래 색을 흐렸을 가능성이 크다. 더 벌릴수록 더 빠진다.",
+          todo: "벌린 걸 줄이고, 처음 통했던 한 가지로 돌아가라. 새 카테고리·신사업보다 우리를 띄웠던 핵심을 다시 날카롭게 만드는 것이 회복의 시작이다."
+        },
+        "기능형": {
+          tagline: "아직 '브랜드'가 아니라 '잘하는 곳'인 단계",
+          desc: "기능으로만 알려졌고 찾는 흐름도 약하다. 나쁜 상태는 아니다. 실력은 있다는 뜻이니까. 다만 더 싸거나 더 잘하는 곳이 나타나면 그대로 대체된다. 기억에 남을 이유가 없기 때문이다.",
+          todo: "할인·이벤트로 끌어오기 전에 '왜 다시 와야 하는가'를 먼저 만들어라. 우리를 한 단어로 정의하고, 그 단어가 모든 접점에서 반복되게 하는 것. 그게 '잘하는 곳'에서 '브랜드'로 넘어가는 다리다."
+        }
+      };
+
+      const codeDict = {
+        safety: {
+          label: "믿을 수 있어서",
+          desc: "한결같음과 검증된 결과가 무기다. 다만 신뢰는 한 번 깨지면 다른 강점으로 메우기 어렵다. 품질·약속을 지키는 일관성이 생명선이다."
+        },
+        belonging: {
+          label: "함께하고 싶어서",
+          desc: "무리·팬덤이 자산이다. 사람들이 '우리 편'이라 느낄 때 가장 강하다. 단, 그 무리를 실망시키면 등 돌리는 속도도 가장 빠르다."
+        },
+        status: {
+          label: "돋보이고 싶어서",
+          desc: "남보다 앞서 보이게 하는 게 동력이다. 희소성과 우위가 핵심. 흔해지는 순간 가치가 증발하니 '아무나 못 가진다'를 지켜야 한다."
+        },
+        reward: {
+          label: "재미있어서",
+          desc: "새로움과 자극이 동력이다. 끌어오는 힘은 가장 세지만 가장 빨리 식는다. 다시 찾게 만드는 장치(품질·관계)를 따로 깔지 않으면 한철로 끝난다."
+        }
+      };
+
+      const metricDict = {
+        worldview: {
+          name: "세계관",
+          high: "우리를 한 단어로 떠올릴 수 있다. 이 각인이 가장 강한 방어막이다.",
+          low: "아직 '하는 일'로만 기억된다. 우리를 규정하는 한 단어를 정하는 게 출발점이다."
+        },
+        staying: {
+          name: "지속력",
+          high: "한 번 온 사람이 다시 오고, 알아서 주변에 알린다. 가장 건강한 신호다.",
+          low: "자극(할인·신상)으로 끌어오고 있다. 다시 찾을 이유가 약하면 비용만 새어 나간다."
+        },
+        durability: {
+          name: "중심축",
+          high: "상황이 바뀌어도 안 바꾸는 기준이 있다. 흔들림에 강하다.",
+          low: "경쟁사·유행을 따라 방향이 자주 바뀐다. 끝까지 지킬 기준 하나를 정해야 한다."
+        },
+        resistance: {
+          name: "차별력",
+          high: "'왜 우리인가'에 한 문장으로 답할 수 있다. 비교당해도 버틴다.",
+          low: "비교 앞에서 약하다. 고를 이유가 한 문장으로 안 나오면 가격 싸움에 끌려간다."
+        }
+      };
+
+      const state = {
+        currentIndex: 0,
+        answers: {}
+      };
+
+      const elements = {
+        landingView: document.querySelector("#landingView"),
+        diagnosticView: document.querySelector("#diagnosticView"),
+        resultView: document.querySelector("#resultView"),
+        startButton: document.querySelector("#startButton"),
+        currentNumber: document.querySelector("#currentNumber"),
+        progressFill: document.querySelector("#progressFill"),
+        axisList: document.querySelector("#axisList"),
+        form: document.querySelector("#diagnosticForm"),
+        axisBadge: document.querySelector("#axisBadge"),
+        questionTitle: document.querySelector("#questionTitle"),
+        axisIntro: document.querySelector("#axisIntro"),
+        questionNote: document.querySelector("#questionNote"),
+        answerList: document.querySelector("#answerList"),
+        prevButton: document.querySelector("#prevButton"),
+        nextButton: document.querySelector("#nextButton"),
+        lifecycleStage: document.querySelector("#lifecycleStage"),
+        lifecycleTagline: document.querySelector("#lifecycleTagline"),
+        lifecycleDesc: document.querySelector("#lifecycleDesc"),
+        primaryCode: document.querySelector("#primaryCode"),
+        codeDesc: document.querySelector("#codeDesc"),
+        metricList: document.querySelector("#metricList"),
+        todoList: document.querySelector("#todoList"),
+        resultSummary: document.querySelector("#resultSummary"),
+        restartButton: document.querySelector("#restartButton")
+      };
+
+      function showView(view) {
+        [elements.landingView, elements.diagnosticView, elements.resultView].forEach((item) => {
+          item.classList.toggle("is-active", item === view);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function getAxis(axisKey) {
+        return axes.find((axis) => axis.key === axisKey);
+      }
+
+      function buildOptions(question) {
+        if (question.type === "likert") {
+          return likertOptions;
+        }
+
+        if (question.type === "survival") {
+          return survivalOptions.map((option) => ({
+            value: option.value,
+            label: `${option.label} · ${option.detail}`
+          }));
+        }
+
+        return [
+          { value: "up", label: "늘고 있다 ↑" },
+          { value: "down", label: "줄고 있다 ↓" }
+        ];
+      }
+
+      function renderAxisList() {
+        const currentQuestion = questions[state.currentIndex];
+        const completedIds = new Set(Object.keys(state.answers));
+
+        elements.axisList.innerHTML = axes.map((axis) => {
+          const axisQuestions = questions.filter((question) => question.axis === axis.key);
+          const complete = axisQuestions.every((question) => completedIds.has(question.id));
+          const current = currentQuestion.axis === axis.key;
+          const classNames = [
+            complete ? "is-complete" : "",
+            current ? "is-current" : ""
+          ].filter(Boolean).join(" ");
+          return `<span class="${classNames}">${axis.label}</span>`;
+        }).join("");
+      }
+
+      function renderQuestion() {
+        const question = questions[state.currentIndex];
+        const axis = getAxis(question.axis);
+        const options = buildOptions(question);
+        const selectedValue = state.answers[question.id];
+
+        elements.currentNumber.textContent = String(state.currentIndex + 1);
+        elements.progressFill.style.width = `${((state.currentIndex + 1) / questions.length) * 100}%`;
+        elements.axisBadge.textContent = axis.label;
+        elements.questionTitle.textContent = question.title;
+        elements.axisIntro.textContent = axis.intro;
+        elements.questionNote.textContent = question.note || "";
+        elements.questionNote.hidden = !question.note;
+        elements.prevButton.disabled = state.currentIndex === 0;
+        elements.nextButton.disabled = selectedValue === undefined;
+        elements.nextButton.innerHTML = state.currentIndex === questions.length - 1
+          ? "결과 보기 <span class=\"arrow\" aria-hidden=\"true\">→</span>"
+          : "다음 <span class=\"arrow\" aria-hidden=\"true\">→</span>";
+
+        elements.answerList.innerHTML = options.map((option, index) => {
+          const isChecked = String(selectedValue) === String(option.value);
+          const number = question.type === "direction"
+            ? (option.value === "up" ? "↑" : "↓")
+            : String(index + 1).padStart(2, "0");
+          return `
+            <label class="answer-option">
+              <input
+                type="radio"
+                name="${question.id}"
+                value="${option.value}"
+                ${isChecked ? "checked" : ""}
+              >
+              <span class="answer-number">${number}</span>
+              <span class="answer-copy">${option.label}</span>
+            </label>
+          `;
+        }).join("");
+
+        renderAxisList();
+      }
+
+      function average(...values) {
+        return values.reduce((sum, value) => sum + value, 0) / values.length;
+      }
+
+      function toPercent(score) {
+        return Math.round(((score - 1) / 4) * 100);
+      }
+
+      function calculateResults() {
+        const scores = Object.fromEntries(
+          Object.entries(state.answers).map(([key, value]) => [
+            key,
+            ["C1", "C2", "D2"].includes(key) ? value : Number(value)
+          ])
+        );
+
+        const worldview = average(scores.A1, scores.A2);
+        const likingRatio = average(6 - scores.B1, scores.B2);
+        const durability = average(scores.E1, 6 - scores.E2);
+        const priceDecode = average(scores.F1, scores.F2);
+        const highAssociation = scores.D1 >= 3.5;
+        let lifecycleStage = "";
+
+        if (highAssociation && scores.D2 === "up") lifecycleStage = "상징형";
+        if (highAssociation && scores.D2 === "down") lifecycleStage = "정체형";
+        if (!highAssociation && scores.D2 === "up") lifecycleStage = "상승형";
+        if (!highAssociation && scores.D2 === "down") lifecycleStage = "기능형";
+
+        return {
+          scores,
+          worldview,
+          likingRatio,
+          durability,
+          priceDecode,
+          primaryCode: scores.C2,
+          lifecycleStage
+        };
+      }
+
+      function renderResults() {
+        const result = calculateResults();
+        const metrics = [
+          { key: "worldview", score: result.worldview },
+          { key: "staying", score: result.likingRatio },
+          { key: "durability", score: result.durability },
+          { key: "resistance", score: result.priceDecode }
+        ];
+        const lifecycle = lifecycleDict[result.lifecycleStage];
+        const code = codeDict[result.primaryCode];
+        const weakestMetrics = [...metrics]
+          .sort((a, b) => a.score - b.score)
+          .slice(0, 3);
+
+        elements.lifecycleStage.textContent = result.lifecycleStage;
+        elements.lifecycleTagline.textContent = lifecycle.tagline;
+        elements.lifecycleDesc.textContent = lifecycle.desc;
+        elements.primaryCode.textContent = code.label;
+        elements.codeDesc.textContent = code.desc;
+        elements.metricList.innerHTML = metrics.map((metric) => {
+          const percent = toPercent(metric.score);
+          const definition = metricDict[metric.key];
+          const isStrong = percent >= 60;
+          const interpretation = isStrong ? definition.high : definition.low;
+          const tone = isStrong ? "is-strong" : "is-weak";
+          return `
+            <div class="metric">
+              <div class="metric-head">
+                <span class="metric-name">${definition.name}</span>
+                <span class="metric-score ${tone}">${percent}% · ${metric.score.toFixed(1)} / 5</span>
+              </div>
+              <div class="metric-track" aria-label="${definition.name} ${percent}%">
+                <div class="metric-fill ${tone}" style="width: ${percent}%"></div>
+              </div>
+              <p class="metric-interpretation">${interpretation}</p>
+            </div>
+          `;
+        }).join("");
+        elements.todoList.innerHTML = [
+          lifecycle.todo,
+          ...weakestMetrics.slice(0, 1).map((metric) => metricDict[metric.key].low)
+        ].map((todo) => `<li>${todo}</li>`).join("");
+        elements.resultSummary.textContent =
+          `${result.lifecycleStage} · 가장 약한 곳은 ${metricDict[weakestMetrics[0].key].name}`;
+      }
+
+      function resetDiagnostic() {
+        state.currentIndex = 0;
+        state.answers = {};
+        renderQuestion();
+        showView(elements.landingView);
+      }
+
+      elements.startButton.addEventListener("click", () => {
+        renderQuestion();
+        showView(elements.diagnosticView);
+      });
+
+      elements.answerList.addEventListener("change", (event) => {
+        const input = event.target.closest("input[type='radio']");
+        if (!input) return;
+
+        const question = questions[state.currentIndex];
+        state.answers[question.id] = input.value;
+        elements.nextButton.disabled = false;
+        renderAxisList();
+      });
+
+      elements.form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const question = questions[state.currentIndex];
+        if (state.answers[question.id] === undefined) return;
+
+        if (state.currentIndex < questions.length - 1) {
+          state.currentIndex += 1;
+          renderQuestion();
+          elements.form.focus({ preventScroll: true });
+          return;
+        }
+
+        renderResults();
+        showView(elements.resultView);
+      });
+
+      elements.prevButton.addEventListener("click", () => {
+        if (state.currentIndex === 0) return;
+        state.currentIndex -= 1;
+        renderQuestion();
+      });
+
+      elements.restartButton.addEventListener("click", resetDiagnostic);
+    })();
+  </script>
+</body>
+</html>
