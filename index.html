@@ -178,6 +178,28 @@
       word-break: keep-all;
     }
 
+    .consent-option {
+      display: flex;
+      width: fit-content;
+      max-width: 520px;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .consent-option input {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+    }
+
     .primary-button,
     .secondary-button {
       display: inline-flex;
@@ -688,8 +710,149 @@
 
     .result-actions {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
+      gap: 12px;
       margin-top: 28px;
+    }
+
+    .share-feedback {
+      width: 100%;
+      min-height: 20px;
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .share-card {
+      position: fixed;
+      top: 0;
+      left: -12000px;
+      display: flex;
+      width: 1080px;
+      height: 1350px;
+      flex-direction: column;
+      padding: 88px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans KR", sans-serif;
+    }
+
+    .share-card::after {
+      position: absolute;
+      right: -150px;
+      bottom: -190px;
+      width: 560px;
+      height: 560px;
+      border: 90px solid rgba(207, 20, 25, 0.12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .share-card-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 90px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .share-card-brand .brand-mark {
+      width: 52px;
+      height: 52px;
+      font-size: 18px;
+    }
+
+    .share-card-label {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .share-card-stage {
+      margin: 0 0 18px;
+      font-size: 82px;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1.08;
+    }
+
+    .share-card-tagline {
+      max-width: 820px;
+      margin: 0 0 70px;
+      color: var(--muted);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .share-metrics {
+      display: grid;
+      gap: 34px;
+    }
+
+    .share-metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .share-metric-score {
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .share-metric-score.is-weak {
+      color: var(--accent);
+    }
+
+    .share-metric-track {
+      height: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .share-metric-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .share-metric-fill.is-weak {
+      background: var(--accent);
+    }
+
+    .share-card-summary {
+      position: relative;
+      z-index: 1;
+      margin: auto 0 24px;
+      padding: 28px 32px;
+      border-left: 7px solid var(--accent);
+      background: var(--surface);
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .share-card-url {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
     }
 
     @media (max-width: 820px) {
@@ -853,6 +1016,10 @@
             <button class="primary-button" id="startButton" type="button">
               진단 시작하기 <span class="arrow" aria-hidden="true">→</span>
             </button>
+            <label class="consent-option">
+              <input id="consentInput" type="checkbox">
+              <span>익명 진단 결과 저장에 동의합니다. 개인정보는 수집하지 않습니다.</span>
+            </label>
           </div>
         </div>
       </section>
@@ -931,16 +1098,41 @@
           </article>
 
           <div class="result-actions">
+            <button class="secondary-button" id="saveCardButton" type="button">결과 카드 저장</button>
+            <button class="secondary-button" id="copyLinkButton" type="button">링크 복사</button>
             <button class="secondary-button" id="restartButton" type="button">처음부터 다시 진단</button>
+            <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
     </main>
   </div>
 
+  <article class="share-card" id="shareCard" aria-hidden="true">
+    <div class="share-card-brand">
+      <span class="brand-mark">B6</span>
+      <span>브랜드 진단</span>
+    </div>
+    <p class="share-card-label">지금 위치</p>
+    <h2 class="share-card-stage" id="shareStage"></h2>
+    <p class="share-card-tagline" id="shareTagline"></p>
+    <div class="share-metrics" id="shareMetrics"></div>
+    <p class="share-card-summary" id="shareSummary"></p>
+    <p class="share-card-url">ainyeon.github.io/brand-diagnostic</p>
+  </article>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
     (() => {
       "use strict";
+
+      const SUPABASE_URL = "https://nhdywwakfebffsbobdlh.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oZHl3d2FrZmViZmZzYm9iZGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNzkwNjEsImV4cCI6MjA5Nzg1NTA2MX0.ETA_fz_I5LSsCaFE51YyCB4fbxBVSpi86m9QvMd0u0E";
+      const SITE_URL = "https://ainyeon.github.io/brand-diagnostic/";
+      const supabaseClient = window.supabase
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
       const axes = [
         {
@@ -1132,7 +1324,8 @@
 
       const state = {
         currentIndex: 0,
-        answers: {}
+        answers: {},
+        lastResult: null
       };
 
       const elements = {
@@ -1140,6 +1333,7 @@
         diagnosticView: document.querySelector("#diagnosticView"),
         resultView: document.querySelector("#resultView"),
         startButton: document.querySelector("#startButton"),
+        consentInput: document.querySelector("#consentInput"),
         currentNumber: document.querySelector("#currentNumber"),
         progressFill: document.querySelector("#progressFill"),
         axisList: document.querySelector("#axisList"),
@@ -1159,6 +1353,14 @@
         metricList: document.querySelector("#metricList"),
         todoList: document.querySelector("#todoList"),
         resultSummary: document.querySelector("#resultSummary"),
+        saveCardButton: document.querySelector("#saveCardButton"),
+        copyLinkButton: document.querySelector("#copyLinkButton"),
+        shareFeedback: document.querySelector("#shareFeedback"),
+        shareCard: document.querySelector("#shareCard"),
+        shareStage: document.querySelector("#shareStage"),
+        shareTagline: document.querySelector("#shareTagline"),
+        shareMetrics: document.querySelector("#shareMetrics"),
+        shareSummary: document.querySelector("#shareSummary"),
         restartButton: document.querySelector("#restartButton")
       };
 
@@ -1287,20 +1489,74 @@
         };
       }
 
-      function renderResults() {
-        const result = calculateResults();
-        const metrics = [
+      function getMetrics(result) {
+        return [
           { key: "worldview", score: result.worldview },
           { key: "staying", score: result.likingRatio },
           { key: "durability", score: result.durability },
           { key: "resistance", score: result.priceDecode }
         ];
+      }
+
+      async function persistDiagnostic(result) {
+        if (!elements.consentInput.checked || !supabaseClient) return;
+
+        try {
+          document.body.dataset.saveStatus = "saving";
+          const { error } = await supabaseClient
+            .from("diagnostics")
+            .insert({
+              scores: result.scores,
+              worldview: result.worldview,
+              staying: result.likingRatio,
+              durability: result.durability,
+              resistance: result.priceDecode,
+              primary_code: result.primaryCode,
+              lifecycle_stage: result.lifecycleStage,
+              consent: true
+            });
+
+          if (error) throw error;
+          document.body.dataset.saveStatus = "saved";
+        } catch (error) {
+          document.body.dataset.saveStatus = "failed";
+          // 저장 실패가 진단 결과 표시를 막지 않도록 의도적으로 무시합니다.
+        }
+      }
+
+      function renderShareCard(result, metrics, lifecycle, weakestMetric) {
+        elements.shareStage.textContent = result.lifecycleStage;
+        elements.shareTagline.textContent = lifecycle.tagline;
+        elements.shareSummary.textContent =
+          `${result.lifecycleStage} · 가장 약한 곳은 ${metricDict[weakestMetric.key].name}`;
+        elements.shareMetrics.innerHTML = metrics.map((metric) => {
+          const percent = toPercent(metric.score);
+          const isStrong = percent >= 60;
+          const tone = isStrong ? "" : "is-weak";
+          return `
+            <div class="share-metric">
+              <div class="share-metric-head">
+                <span>${metricDict[metric.key].name}</span>
+                <span class="share-metric-score ${tone}">${percent}%</span>
+              </div>
+              <div class="share-metric-track">
+                <div class="share-metric-fill ${tone}" style="width: ${percent}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderResults() {
+        const result = calculateResults();
+        const metrics = getMetrics(result);
         const lifecycle = lifecycleDict[result.lifecycleStage];
         const code = codeDict[result.primaryCode];
         const weakestMetrics = [...metrics]
           .sort((a, b) => a.score - b.score)
           .slice(0, 3);
 
+        state.lastResult = result;
         elements.lifecycleStage.textContent = result.lifecycleStage;
         elements.lifecycleTagline.textContent = lifecycle.tagline;
         elements.lifecycleDesc.textContent = lifecycle.desc;
@@ -1331,13 +1587,75 @@
         ].map((todo) => `<li>${todo}</li>`).join("");
         elements.resultSummary.textContent =
           `${result.lifecycleStage} · 가장 약한 곳은 ${metricDict[weakestMetrics[0].key].name}`;
+        renderShareCard(result, metrics, lifecycle, weakestMetrics[0]);
+        persistDiagnostic(result);
       }
 
       function resetDiagnostic() {
         state.currentIndex = 0;
         state.answers = {};
+        state.lastResult = null;
+        delete document.body.dataset.saveStatus;
+        elements.shareFeedback.textContent = "";
         renderQuestion();
         showView(elements.landingView);
+      }
+
+      async function saveResultCard() {
+        if (!state.lastResult || !window.html2canvas) {
+          elements.shareFeedback.textContent = "카드를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.";
+          return;
+        }
+
+        elements.saveCardButton.disabled = true;
+        elements.shareFeedback.textContent = "카드를 만드는 중입니다.";
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+          const canvas = await window.html2canvas(elements.shareCard, {
+            width: 1080,
+            height: 1350,
+            scale: 1,
+            backgroundColor: null,
+            useCORS: true
+          });
+          const link = document.createElement("a");
+          link.download = `브랜드-진단-${state.lastResult.lifecycleStage}.png`;
+          link.href = canvas.toDataURL("image/png");
+          document.body.dataset.cardSize = `${canvas.width}x${canvas.height}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          elements.shareFeedback.textContent = "결과 카드를 저장했습니다.";
+        } catch (error) {
+          elements.shareFeedback.textContent = "카드를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        } finally {
+          elements.saveCardButton.disabled = false;
+        }
+      }
+
+      async function copySiteLink() {
+        try {
+          await navigator.clipboard.writeText(SITE_URL);
+        } catch (error) {
+          const textarea = document.createElement("textarea");
+          textarea.value = SITE_URL;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        }
+
+        elements.copyLinkButton.textContent = "복사됨";
+        elements.shareFeedback.textContent = "사이트 링크를 복사했습니다.";
+        window.setTimeout(() => {
+          elements.copyLinkButton.textContent = "링크 복사";
+        }, 1800);
       }
 
       elements.startButton.addEventListener("click", () => {
@@ -1377,6 +1695,8 @@
         renderQuestion();
       });
 
+      elements.saveCardButton.addEventListener("click", saveResultCard);
+      elements.copyLinkButton.addEventListener("click", copySiteLink);
       elements.restartButton.addEventListener("click", resetDiagnostic);
     })();
   </script>
